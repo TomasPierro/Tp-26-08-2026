@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="ClasesTP/ClasesTP.csproj" />
+  <Project Path="Consola/Consola.csproj" Id="50705616-2029-42a3-bd76-58a7db85670c" />
 </Solution>

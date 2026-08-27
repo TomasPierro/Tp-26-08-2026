@@ -1,0 +1,13 @@
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\bin\Debug\net10.0\ClasesTP.deps.json
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\bin\Debug\net10.0\ClasesTP.dll
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\bin\Debug\net10.0\ClasesTP.pdb
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\obj\Debug\net10.0\ClasesTP.csproj.AssemblyReference.cache
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\obj\Debug\net10.0\ClasesTP.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\obj\Debug\net10.0\ClasesTP.AssemblyInfoInputs.cache
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\obj\Debug\net10.0\ClasesTP.AssemblyInfo.cs
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\obj\Debug\net10.0\ClasesTP.csproj.CoreCompileInputs.cache
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\obj\Debug\net10.0\ClasesTP.sourcelink.json
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\obj\Debug\net10.0\ClasesTP.dll
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\obj\Debug\net10.0\refint\ClasesTP.dll
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\obj\Debug\net10.0\ClasesTP.pdb
+C:\Users\tomas\OneDrive\Documentos\GitHub\Tp-26-08-2026\ClasesTP\obj\Debug\net10.0\ref\ClasesTP.dll
