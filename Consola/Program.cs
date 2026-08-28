@@ -1,13 +1,13 @@
 ﻿using ClasesTP.Repositories;
 using ClasesTP.Models;
 
-static void Main(string[] args)
-{
+
+
     int opcion;
 
     do
     {
-        Console.Clear();
+       
         Console.WriteLine("===== SISTEMA BIBLIOTECA =====");
         Console.WriteLine("1.Alta Autores");
         Console.WriteLine("2.Alta Libros");
@@ -62,7 +62,7 @@ static void Main(string[] args)
                 break;
         }
     } while (opcion != 4);
-}
+
 
 
 
