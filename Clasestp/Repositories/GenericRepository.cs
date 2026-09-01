@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Microsoft.EntityFrameworkCore;
 using ClasesTP.Data;
 
 
@@ -25,6 +26,14 @@ namespace ClasesTP.Repositories
         public List<T> ObtenerTodos()
         {
             return _context.Set<T>().ToList();
+        }
+
+        public List<T>ObtenerTodosCon(string PropiedadRelacionada)
+        {
+            return _context.Set<T>()
+                           .Include(PropiedadRelacionada)
+                           .AsNoTracking()
+                           .ToList();
         }
 
     }

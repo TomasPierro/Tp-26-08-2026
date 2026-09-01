@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ClasesTP")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d84e8e964275c6657a479acefe328a9a9e974487")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1c734599ad1ef5316aa2242e1456cf675d7421c0")]
 [assembly: System.Reflection.AssemblyProductAttribute("ClasesTP")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ClasesTP")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
