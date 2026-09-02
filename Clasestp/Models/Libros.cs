@@ -8,8 +8,10 @@ namespace ClasesTP.Models
     {
         public int Id { get; set; }
         public string Titulo { get; set; }
-        public int AnioLanzamiento { get; set; }
-
+        public int FechaLanzamiento { get; set; }
+        public int CategoriaId { get; set; }
+        public bool Disponible { get; set; } 
         public int AutorId { get; set; }
+        
     }
 }

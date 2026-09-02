@@ -31,19 +31,40 @@ namespace ClasesTP.Migrations
                     b.ToTable("Autores");
                 });
 
+            modelBuilder.Entity("ClasesTP.Models.Categorias", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categorias");
+                });
+
             modelBuilder.Entity("ClasesTP.Models.Libros", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("AnioLanzamiento")
-                        .HasColumnType("INTEGER");
-
                     b.Property<int>("AutorId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int?>("AutoresId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CategoriaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Disponible")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("FechaLanzamiento")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Titulo")

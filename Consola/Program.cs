@@ -13,11 +13,12 @@ using ClasesTP.Models;
         Console.WriteLine("2.Alta Categoria");
         Console.WriteLine("3.Alta Libros");
         Console.WriteLine("4.Ver Autores");
-        Console.WriteLine("5.Ver Categorias");
-        Console.WriteLine("6.Ver Libros");
-        Console.WriteLine("7.Modificar Libros");
-        Console.WriteLine("8.Eliminar Libros");  
-        Console.WriteLine("9.Salir");
+        Console.WriteLine("5.Modificar Autores"); 
+        Console.WriteLine("6.Ver Categorias");
+        Console.WriteLine("7.Ver Libros");
+        Console.WriteLine("8.Modificar Libros");
+        Console.WriteLine("9.Eliminar Libros");  
+        Console.WriteLine("10.Salir");
         int.TryParse(Console.ReadLine(), out opcion);
 
         switch (opcion)
@@ -45,11 +46,24 @@ using ClasesTP.Models;
                 {
                     GenericRepository<Libros> LibroRepository = new GenericRepository<Libros>();
                     GenericRepository<Autores> autorRepository = new GenericRepository<Autores>();
+                    GenericRepository<Categorias> categoriaRepository = new GenericRepository<Categorias>();
 
                     Console.WriteLine("Ingrese el título del libro:");
                     string tituloLibro = Console.ReadLine();
+
                     Console.WriteLine("Ingrese el año de lanzamiento del libro:");
                     int anioLanzamiento = int.Parse(Console.ReadLine());
+
+                    foreach (var categoria in categoriaRepository.ObtenerTodos())
+                    {
+                      Console.WriteLine($"ID: {categoria.Id}, Nombre: {categoria.Nombre}");
+                    }
+                    Console.WriteLine("Ingrese el ID de la categoría a la que pertenecera el libro:");
+                    int idCategoria = int.Parse(Console.ReadLine());
+
+                    Console.WriteLine("Ingrese el nuevo estado del libro (0 para no disponible, 1 para disponible):");
+                    bool Estado = Console.ReadLine() == "1";
+
                     foreach (var autor in autorRepository.ObtenerTodos())
                     {
                         Console.WriteLine($"ID: {autor.Id}, Nombre: {autor.Nombre}");
@@ -57,18 +71,18 @@ using ClasesTP.Models;
                     Console.WriteLine("Ingrese el ID del autor del libro:");
                     int idAutor = int.Parse(Console.ReadLine());
 
-                foreach (var autor in autorRepository.ObtenerTodos())
-                {
-                    if (autor.Id == idAutor)
+                    foreach (var autor in autorRepository.ObtenerTodos())
                     {
-                        LibroRepository.Agregar(new Libros { Titulo = tituloLibro, AnioLanzamiento = anioLanzamiento, AutorId = idAutor });
+                      if (autor.Id == idAutor)
+                      {
+                        LibroRepository.Agregar(new Libros { Titulo = tituloLibro, FechaLanzamiento = anioLanzamiento, CategoriaId = idCategoria, Disponible= Estado, AutorId = idAutor });
                         Console.WriteLine("Libro agregado exitosamente.");
-                    }
-                    else
-                    {
+                      }
+                      else
+                      {
                         Console.WriteLine("El ID del autor ingresado no existe. Por favor, ingrese un ID válido.");
+                      }
                     }
-                }
                      
                 }
                 break;
@@ -77,38 +91,104 @@ using ClasesTP.Models;
                     GenericRepository<Autores> autorRepository = new GenericRepository<Autores>();
                     foreach (var autor in autorRepository.ObtenerTodos())
                     {
-                        Console.WriteLine($"ID: {autor.Id}, Nombre: {autor.Nombre}");
+                      Console.WriteLine($"ID: {autor.Id}, Nombre: {autor.Nombre}");
                     }
                 }
                 break;
-            case 6:
-               { 
-                GenericRepository<Libros> LibroRepository = new GenericRepository<Libros>();
-                LibroRepository.ObtenerTodosCon(string PropiedadRelacionada);
-               {
+            case 5:
+                {
+                  GenericRepository<Autores> autorRepository = new GenericRepository<Autores>();
+                  foreach (var autor in autorRepository.ObtenerTodos())
+                  {
+                    Console.WriteLine($"ID: {autor.Id}, Nombre: {autor.Nombre}");
+                  }
+                  Console.WriteLine("Ingrese el ID del autor que desea modificar:");
+                  int IDautor = int.Parse(Console.ReadLine());
+                  foreach (var autor in autorRepository.ObtenerTodos())
+                  {
+                    if (autor.Id == IDautor)
+                    {
+                        Console.WriteLine("Ingrese el nuevo nombre del autor:");
+                        string NuevoNombre = Console.ReadLine();
+                        autor.Nombre = NuevoNombre;
+                        autorRepository.Agregar(autor);
+                        Console.WriteLine("Autor modificado exitosamente.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("El ID del autor no existe. ingrese un ID válido.");
+                    }
+                  }
 
-                }
-                
-                       
-                    
                 }
                 break;
+            case 6:
+                  {
+                   GenericRepository<Categorias> categoriaRepository = new GenericRepository<Categorias>();
+                   foreach (var categoria in categoriaRepository.ObtenerTodos())
+                   {
+                     Console.WriteLine($"ID: {categoria.Id}, Nombre: {categoria.Nombre} Libros");
+                   }
+
+                  }
+                break;
             case 7:
-                { 
-                 Console.WriteLine("Ingrese el ID del libro que desea modificar:");
+                  {
+                   GenericRepository<Libros> LibroRepository = new GenericRepository<Libros>();
+                   foreach (var libro in LibroRepository.ObtenerTodos())
+                   {
+                    Console.WriteLine($"ID: {libro.Id}, Título: {libro.Titulo}, Año de Lanzamiento: {libro.FechaLanzamiento}, Disponible: {libro.Disponible}, Autor ID: {libro.AutorId}");
+                   }
+                  }
+                break;
+            case 8:
+                  {
+                   GenericRepository<Libros> LibroRepository = new GenericRepository<Libros>();
+                   foreach (var libro in LibroRepository.ObtenerTodos())
+                   {
+                     Console.WriteLine($"ID: {libro.Id}, Título: {libro.Titulo}, Año de Lanzamiento: {libro.FechaLanzamiento}, Disponible: {libro.Disponible}, Autor ID: {libro.AutorId}");
+                   }
+                   Console.WriteLine("Ingrese el ID del libro que desea modificar:");
+                   int idlibro = int.Parse(Console.ReadLine());
+                   foreach (var libro in LibroRepository.ObtenerTodos())
+                   {
+                     if (libro.Id == idlibro)
+                     {
+                        Console.WriteLine(" 1.Modificar nombre / 2.Modificar Disponibilidad");
+                        int opcionE = int.Parse(Console.ReadLine());
+                        if (opcionE == 1)
+                        {
+                            Console.WriteLine("Ingrese el nuevo Titulo del libro:");
+                            string nuevoTitulo = Console.ReadLine(); 
+                            libro.Titulo = nuevoTitulo;
+                            LibroRepository.Agregar(libro);
+                            Console.WriteLine("Libro modificado exitosamente.");
+                        }
+                        else if (opcionE == 2)
+                        {
+                            Console.WriteLine("Ingrese el nuevo estado del libro (0 para no disponible, 1 para disponible):");
+                            bool nuevoEstado = Console.ReadLine() == "1";
+                            libro.Disponible = nuevoEstado;
+                            LibroRepository.Agregar(libro);
+                            Console.WriteLine("Libro modificado exitosamente.");
+                        }
+                       
+                     }
+                     else
+                     {
+                        Console.WriteLine("El ID del libro no existe. ingrese un ID válido.");
+                     }
+                   }
 
-
-
-
-
-            } break;
-            case 9:
+                  } 
+                break;
+            case 10:
                 {
                     Console.WriteLine("Saliendo del programa...");
                 }
                 break;
         }
-    } while (opcion != 4);
+    } while (opcion != 10);
 
 
 

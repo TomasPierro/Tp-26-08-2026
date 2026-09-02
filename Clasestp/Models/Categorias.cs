@@ -8,5 +8,6 @@ namespace ClasesTP.Models
     {
         public int Id { get; set; }
         public string Nombre { get; set; }
+        List<Libros> Libros { get; set; } = new List<Libros>();
     }
 }
