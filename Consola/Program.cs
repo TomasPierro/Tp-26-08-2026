@@ -142,6 +142,7 @@ using ClasesTP.Models;
                    GenericRepository<Libros> LibroRepository = new GenericRepository<Libros>();
                     foreach (var libro in LibroRepository.ObtenerTodos())
                     {
+                      //Si se quiere ver todos los libros ya sean activos o inactivos , solo ahi que sacar el if y dejar el console.writeline 
                       if (libro.Disponible == true)
                       {
                         Console.WriteLine($"ID: {libro.Id}, Título: {libro.Titulo}, Año de Lanzamiento: {libro.FechaLanzamiento}, Autor ID: {libro.AutorId}");
