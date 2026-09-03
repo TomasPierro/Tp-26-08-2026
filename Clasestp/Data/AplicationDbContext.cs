@@ -15,7 +15,7 @@ namespace ClasesTP.Data
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlite("Data Source=Tbase.db");
+            optionsBuilder.UseSqlite("Data Source=basep.db");
         }
     }
 }

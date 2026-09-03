@@ -19,8 +19,9 @@ using ClasesTP.Models;
         Console.WriteLine("8.Modificar Libros");
         Console.WriteLine("9.Eliminar Libros");  
         Console.WriteLine("10.Salir");
+    
         int.TryParse(Console.ReadLine(), out opcion);
-
+        Console.Clear();
         switch (opcion)
         {
             case 1:
@@ -30,8 +31,8 @@ using ClasesTP.Models;
                     Console.WriteLine("Ingrese el nombre del autor:");
                     string nombreAutor = Console.ReadLine();
                     autorRepository.Agregar(new Autores { Nombre = nombreAutor });
-
-                }
+                    Console.WriteLine("Autor agregado exitosamente.");
+            }
                 break;
             case 2:
                 {
@@ -61,7 +62,7 @@ using ClasesTP.Models;
                     Console.WriteLine("Ingrese el ID de la categoría a la que pertenecera el libro:");
                     int idCategoria = int.Parse(Console.ReadLine());
 
-                    Console.WriteLine("Ingrese el nuevo estado del libro (0 para no disponible, 1 para disponible):");
+                    Console.WriteLine("Ingrese el estado del libro (0 para no disponible, 1 para disponible):");
                     bool Estado = Console.ReadLine() == "1";
 
                     foreach (var autor in autorRepository.ObtenerTodos())
@@ -70,20 +71,21 @@ using ClasesTP.Models;
                     }
                     Console.WriteLine("Ingrese el ID del autor del libro:");
                     int idAutor = int.Parse(Console.ReadLine());
-
+                    bool encontrado= false;
                     foreach (var autor in autorRepository.ObtenerTodos())
                     {
-                      if (autor.Id == idAutor)
-                      {
-                        LibroRepository.Agregar(new Libros { Titulo = tituloLibro, FechaLanzamiento = anioLanzamiento, CategoriaId = idCategoria, Disponible= Estado, AutorId = idAutor });
-                        Console.WriteLine("Libro agregado exitosamente.");
-                      }
-                      else
-                      {
-                        Console.WriteLine("El ID del autor ingresado no existe. Por favor, ingrese un ID válido.");
-                      }
+                       if (autor.Id == idAutor)
+                       {
+                         encontrado = true;
+                         Console.WriteLine("Autor encontrado");
+                         LibroRepository.Agregar(new Libros { Titulo = tituloLibro, FechaLanzamiento = anioLanzamiento, CategoriaId = idCategoria, Disponible = Estado, AutorId = idAutor });
+                         Console.WriteLine("Libro agregado exitosamente.");
+                       }  
                     }
-                     
+                    if (encontrado==false)
+                    {
+                        Console.WriteLine("El ID del autor no existe. ingrese un ID válido.");
+                    }
                 }
                 break;
             case 4:
@@ -104,22 +106,25 @@ using ClasesTP.Models;
                   }
                   Console.WriteLine("Ingrese el ID del autor que desea modificar:");
                   int IDautor = int.Parse(Console.ReadLine());
+                  bool encontrado2 = false;
                   foreach (var autor in autorRepository.ObtenerTodos())
-                  {
+                  { 
                     if (autor.Id == IDautor)
                     {
+                        encontrado2 = true;
                         Console.WriteLine("Ingrese el nuevo nombre del autor:");
                         string NuevoNombre = Console.ReadLine();
                         autor.Nombre = NuevoNombre;
-                        autorRepository.Agregar(autor);
+                        autorRepository.
                         Console.WriteLine("Autor modificado exitosamente.");
                     }
-                    else
-                    {
-                        Console.WriteLine("El ID del autor no existe. ingrese un ID válido.");
-                    }
+                    
                   }
-
+                    if (encontrado2 == false)
+                    {
+                       Console.WriteLine("El ID del autor no existe. ingrese un ID válido.");
+                    }
+                   
                 }
                 break;
             case 6:
