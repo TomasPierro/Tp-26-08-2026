@@ -62,8 +62,8 @@ using ClasesTP.Models;
                     Console.WriteLine("Ingrese el ID de la categoría a la que pertenecera el libro:");
                     int idCategoria = int.Parse(Console.ReadLine());
 
-                    Console.WriteLine("Ingrese el estado del libro (0 para no disponible, 1 para disponible):");
-                    bool Estado = Console.ReadLine() == "1";
+                    Console.WriteLine("Ingrese el estado del libro (0 Activo, 1 Inactivo):");
+                    bool Estado = Console.ReadLine() == "0";
 
                     foreach (var autor in autorRepository.ObtenerTodos())
                     {
@@ -140,10 +140,13 @@ using ClasesTP.Models;
             case 7:
                   {
                    GenericRepository<Libros> LibroRepository = new GenericRepository<Libros>();
-                   foreach (var libro in LibroRepository.ObtenerTodos())
-                   {
-                    Console.WriteLine($"ID: {libro.Id}, Título: {libro.Titulo}, Año de Lanzamiento: {libro.FechaLanzamiento}, Disponible: {libro.Disponible}, Autor ID: {libro.AutorId}");
-                   }
+                    foreach (var libro in LibroRepository.ObtenerTodos())
+                    {
+                      if (libro.Disponible == true)
+                      {
+                        Console.WriteLine($"ID: {libro.Id}, Título: {libro.Titulo}, Año de Lanzamiento: {libro.FechaLanzamiento}, Autor ID: {libro.AutorId}");
+                      }
+                    }
                   }
                 break;
             case 8:
@@ -151,43 +154,54 @@ using ClasesTP.Models;
                    GenericRepository<Libros> LibroRepository = new GenericRepository<Libros>();
                    foreach (var libro in LibroRepository.ObtenerTodos())
                    {
-                     Console.WriteLine($"ID: {libro.Id}, Título: {libro.Titulo}, Año de Lanzamiento: {libro.FechaLanzamiento}, Disponible: {libro.Disponible}, Autor ID: {libro.AutorId}");
+                      if (libro.Disponible == true)
+                      {
+                        Console.WriteLine($"ID: {libro.Id}, Título: {libro.Titulo}, Autor ID: {libro.AutorId}");
+                      }
                    }
                    Console.WriteLine("Ingrese el ID del libro que desea modificar:");
                    int idlibro = int.Parse(Console.ReadLine());
+                   bool encontrado3 = false;
                    foreach (var libro in LibroRepository.ObtenerTodos())
                    {
                      if (libro.Id == idlibro)
                      {
-                        Console.WriteLine(" 1.Modificar nombre / 2.Modificar Disponibilidad");
-                        int opcionE = int.Parse(Console.ReadLine());
-                        if (opcionE == 1)
-                        {
-                            Console.WriteLine("Ingrese el nuevo Titulo del libro:");
-                            string nuevoTitulo = Console.ReadLine(); 
-                            libro.Titulo = nuevoTitulo;
-                            LibroRepository.Modificar(libro);
-                            Console.WriteLine("Libro modificado exitosamente.");
-                        }
-                        else if (opcionE == 2)
-                        {
-                            Console.WriteLine("Ingrese el nuevo estado del libro (0 para no disponible, 1 para disponible):");
-                            bool nuevoEstado = Console.ReadLine() == "1";
-                            libro.Disponible = nuevoEstado;
-                            LibroRepository.Modificar(libro);
-                            Console.WriteLine("Libro modificado exitosamente.");
-                        }
-                       
-                     }
-                     else
-                     {
-                        Console.WriteLine("El ID del libro no existe. ingrese un ID válido.");
-                     }
+                        encontrado3 = true;
+                        Console.WriteLine("Ingrese el nuevo Titulo del libro:");
+                        string nuevoTitulo = Console.ReadLine(); 
+                        libro.Titulo = nuevoTitulo;
+                        LibroRepository.Modificar(libro);
+                        Console.WriteLine("Libro modificado exitosamente.");
+                     } 
                    }
-
+                     if (encontrado3 == false)
+                     {
+                       Console.WriteLine("El ID del libro no existe. ingrese un ID válido.");
+                     }
                   } 
                 break;
-            case 10:
+            case 9:
+                { 
+                   GenericRepository<Libros> LibroRepository = new GenericRepository<Libros>();
+                   foreach (var libro in LibroRepository.ObtenerTodos())
+                   {
+                      if (libro.Disponible == true)
+                      {
+                        Console.WriteLine($"ID: {libro.Id}, Título: {libro.Titulo}, Autor ID: {libro.AutorId}");
+                      }
+
+                      Console.WriteLine("ingrese el ID del libro que desea poner en estado inactivo:");
+                      int idbok = int.Parse(Console.ReadLine());
+                      if (idbok == libro.Id)
+                      {
+                         libro.Disponible = false;
+                         LibroRepository.Modificar(libro);
+                         Console.WriteLine("Libro Eliminado exitosamente.");
+                      }
+                   }
+                }    
+            break;
+        case 10:
                 {
                     Console.WriteLine("Saliendo del programa...");
                 }
