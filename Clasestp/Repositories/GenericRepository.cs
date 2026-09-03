@@ -22,6 +22,11 @@ namespace ClasesTP.Repositories
             _context.Set<T>().Add(entidad);
             _context.SaveChanges();
         }
+        public void Modificar(T entidad)
+        {
+            _context.Set<T>().Update(entidad);
+            _context.SaveChanges();
+        }
 
         public List<T> ObtenerTodos()
         {

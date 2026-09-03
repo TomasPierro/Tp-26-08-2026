@@ -115,7 +115,7 @@ using ClasesTP.Models;
                         Console.WriteLine("Ingrese el nuevo nombre del autor:");
                         string NuevoNombre = Console.ReadLine();
                         autor.Nombre = NuevoNombre;
-                        autorRepository.
+                        autorRepository.Modificar(autor);
                         Console.WriteLine("Autor modificado exitosamente.");
                     }
                     
@@ -166,7 +166,7 @@ using ClasesTP.Models;
                             Console.WriteLine("Ingrese el nuevo Titulo del libro:");
                             string nuevoTitulo = Console.ReadLine(); 
                             libro.Titulo = nuevoTitulo;
-                            LibroRepository.Agregar(libro);
+                            LibroRepository.Modificar(libro);
                             Console.WriteLine("Libro modificado exitosamente.");
                         }
                         else if (opcionE == 2)
@@ -174,7 +174,7 @@ using ClasesTP.Models;
                             Console.WriteLine("Ingrese el nuevo estado del libro (0 para no disponible, 1 para disponible):");
                             bool nuevoEstado = Console.ReadLine() == "1";
                             libro.Disponible = nuevoEstado;
-                            LibroRepository.Agregar(libro);
+                            LibroRepository.Modificar(libro);
                             Console.WriteLine("Libro modificado exitosamente.");
                         }
                        
