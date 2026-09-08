@@ -16,7 +16,7 @@ namespace ClasesTP.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.11");
 
-            modelBuilder.Entity("ClasesTP.Models.Autores", b =>
+            modelBuilder.Entity("ClasesTP.Models.Autor", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -31,7 +31,7 @@ namespace ClasesTP.Migrations
                     b.ToTable("Autores");
                 });
 
-            modelBuilder.Entity("ClasesTP.Models.Categorias", b =>
+            modelBuilder.Entity("ClasesTP.Models.Categoria", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -46,16 +46,13 @@ namespace ClasesTP.Migrations
                     b.ToTable("Categorias");
                 });
 
-            modelBuilder.Entity("ClasesTP.Models.Libros", b =>
+            modelBuilder.Entity("ClasesTP.Models.Libro", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("AutorId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int?>("AutoresId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("CategoriaId")
@@ -73,19 +70,23 @@ namespace ClasesTP.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AutoresId");
+                    b.HasIndex("AutorId");
 
                     b.ToTable("Libros");
                 });
 
-            modelBuilder.Entity("ClasesTP.Models.Libros", b =>
+            modelBuilder.Entity("ClasesTP.Models.Libro", b =>
                 {
-                    b.HasOne("ClasesTP.Models.Autores", null)
+                    b.HasOne("ClasesTP.Models.Autor", "Autor")
                         .WithMany("Libros")
-                        .HasForeignKey("AutoresId");
+                        .HasForeignKey("AutorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Autor");
                 });
 
-            modelBuilder.Entity("ClasesTP.Models.Autores", b =>
+            modelBuilder.Entity("ClasesTP.Models.Autor", b =>
                 {
                     b.Navigation("Libros");
                 });

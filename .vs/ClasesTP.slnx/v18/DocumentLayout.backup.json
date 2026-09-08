@@ -5,18 +5,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{50705616-2029-42A3-BD76-58A7DB85670C}|Consola\\Consola.csproj|c:\\users\\tomas\\onedrive\\documentos\\github\\tp-26-08-2026\\consola\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{50705616-2029-42A3-BD76-58A7DB85670C}|Consola\\Consola.csproj|solutionrelative:consola\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3A3C8662-CE08-583B-A02D-B95694BE8BB0}|ClasesTP\\ClasesTP.csproj|c:\\users\\tomas\\onedrive\\documentos\\github\\tp-26-08-2026\\clasestp\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3A3C8662-CE08-583B-A02D-B95694BE8BB0}|ClasesTP\\ClasesTP.csproj|solutionrelative:clasestp\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3A3C8662-CE08-583B-A02D-B95694BE8BB0}|ClasesTP\\ClasesTP.csproj|c:\\users\\tomas\\onedrive\\documentos\\github\\tp-26-08-2026\\clasestp\\models\\autores.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3A3C8662-CE08-583B-A02D-B95694BE8BB0}|ClasesTP\\ClasesTP.csproj|solutionrelative:clasestp\\models\\autores.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3A3C8662-CE08-583B-A02D-B95694BE8BB0}|ClasesTP\\ClasesTP.csproj|c:\\users\\tomas\\onedrive\\documentos\\github\\tp-26-08-2026\\clasestp\\data\\aplicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3A3C8662-CE08-583B-A02D-B95694BE8BB0}|ClasesTP\\ClasesTP.csproj|solutionrelative:clasestp\\data\\aplicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,44 +14,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 0,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Autores.cs",
-              "DocumentMoniker": "C:\\Users\\tomas\\OneDrive\\Documentos\\GitHub\\Tp-26-08-2026\\Clasestp\\Models\\Autores.cs",
-              "RelativeDocumentMoniker": "Clasestp\\Models\\Autores.cs",
-              "ToolTip": "C:\\Users\\tomas\\OneDrive\\Documentos\\GitHub\\Tp-26-08-2026\\Clasestp\\Models\\Autores.cs",
-              "RelativeToolTip": "Clasestp\\Models\\Autores.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-03T19:23:22.944Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "GenericRepository.cs",
-              "DocumentMoniker": "C:\\Users\\tomas\\OneDrive\\Documentos\\GitHub\\Tp-26-08-2026\\Clasestp\\Repositories\\GenericRepository.cs",
-              "RelativeDocumentMoniker": "Clasestp\\Repositories\\GenericRepository.cs",
-              "ToolTip": "C:\\Users\\tomas\\OneDrive\\Documentos\\GitHub\\Tp-26-08-2026\\Clasestp\\Repositories\\GenericRepository.cs",
-              "RelativeToolTip": "Clasestp\\Repositories\\GenericRepository.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAABwAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-03T14:46:48.857Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "AplicationDbContext.cs",
-              "DocumentMoniker": "C:\\Users\\tomas\\OneDrive\\Documentos\\GitHub\\Tp-26-08-2026\\Clasestp\\Data\\AplicationDbContext.cs",
-              "RelativeDocumentMoniker": "Clasestp\\Data\\AplicationDbContext.cs",
-              "ToolTip": "C:\\Users\\tomas\\OneDrive\\Documentos\\GitHub\\Tp-26-08-2026\\Clasestp\\Data\\AplicationDbContext.cs",
-              "RelativeToolTip": "Clasestp\\Data\\AplicationDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAA9AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-02T22:09:50.725Z"
-            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -72,7 +24,7 @@
               "RelativeDocumentMoniker": "Consola\\Program.cs",
               "ToolTip": "C:\\Users\\tomas\\OneDrive\\Documentos\\GitHub\\Tp-26-08-2026\\Consola\\Program.cs",
               "RelativeToolTip": "Consola\\Program.cs",
-              "ViewState": "AgIAAHsAAAAAAAAAAAAAAIoAAAAWAAAAAAAAAA==",
+              "ViewState": "AgIAAMUAAAAAAAAAAAAswNUAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-26T22:49:47.274Z",
               "EditorCaption": ""

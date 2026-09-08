@@ -1,9 +1,10 @@
 ﻿using ClasesTP.Repositories;
 using ClasesTP.Models;
+using Microsoft.EntityFrameworkCore;
 
 
 
-    int opcion;
+int opcion;
 
     do
     {
@@ -27,27 +28,27 @@ using ClasesTP.Models;
             case 1:
 
                 {
-                    GenericRepository<Autores> autorRepository = new GenericRepository<Autores>();
+                    GenericRepository<Autor> autorRepository = new GenericRepository<Autor>();
                     Console.WriteLine("Ingrese el nombre del autor:");
                     string nombreAutor = Console.ReadLine();
-                    autorRepository.Agregar(new Autores { Nombre = nombreAutor });
+                    autorRepository.Agregar(new Autor { Nombre = nombreAutor });
                     Console.WriteLine("Autor agregado exitosamente.");
             }
                 break;
             case 2:
                 {
-                    GenericRepository<Categorias> categoriaRepository = new GenericRepository<Categorias>();
+                    GenericRepository<Categoria> categoriaRepository = new GenericRepository<Categoria>();
                     Console.WriteLine("Ingrese el nombre de la categoría:");
                     string nombreCategoria = Console.ReadLine();
-                    categoriaRepository.Agregar(new Categorias { Nombre = nombreCategoria });
+                    categoriaRepository.Agregar(new Categoria { Nombre = nombreCategoria });
                 }
                 break;
 
             case 3:
                 {
-                    GenericRepository<Libros> LibroRepository = new GenericRepository<Libros>();
-                    GenericRepository<Autores> autorRepository = new GenericRepository<Autores>();
-                    GenericRepository<Categorias> categoriaRepository = new GenericRepository<Categorias>();
+                    GenericRepository<Libro> LibroRepository = new GenericRepository<Libro>();
+                    GenericRepository<Autor> autorRepository = new GenericRepository<Autor>();
+                    GenericRepository<Categoria> categoriaRepository = new GenericRepository<Categoria>();
 
                     Console.WriteLine("Ingrese el título del libro:");
                     string tituloLibro = Console.ReadLine();
@@ -78,7 +79,7 @@ using ClasesTP.Models;
                        {
                          encontrado = true;
                          Console.WriteLine("Autor encontrado");
-                         LibroRepository.Agregar(new Libros { Titulo = tituloLibro, FechaLanzamiento = anioLanzamiento, CategoriaId = idCategoria, Disponible = Estado, AutorId = idAutor });
+                         LibroRepository.Agregar(new Libro { Titulo = tituloLibro, FechaLanzamiento = anioLanzamiento, CategoriaId = idCategoria, Disponible = Estado, AutorId = idAutor });
                          Console.WriteLine("Libro agregado exitosamente.");
                        }  
                     }
@@ -90,7 +91,7 @@ using ClasesTP.Models;
                 break;
             case 4:
                 { 
-                    GenericRepository<Autores> autorRepository = new GenericRepository<Autores>();
+                    GenericRepository<Autor> autorRepository = new GenericRepository<Autor>();
                     foreach (var autor in autorRepository.ObtenerTodos())
                     {
                       Console.WriteLine($"ID: {autor.Id}, Nombre: {autor.Nombre}");
@@ -99,7 +100,7 @@ using ClasesTP.Models;
                 break;
             case 5:
                 {
-                  GenericRepository<Autores> autorRepository = new GenericRepository<Autores>();
+                  GenericRepository<Autor> autorRepository = new GenericRepository<Autor>();
                   foreach (var autor in autorRepository.ObtenerTodos())
                   {
                     Console.WriteLine($"ID: {autor.Id}, Nombre: {autor.Nombre}");
@@ -129,30 +130,31 @@ using ClasesTP.Models;
                 break;
             case 6:
                   {
-                   GenericRepository<Categorias> categoriaRepository = new GenericRepository<Categorias>();
+                   GenericRepository<Categoria> categoriaRepository = new GenericRepository<Categoria>();
                    foreach (var categoria in categoriaRepository.ObtenerTodos())
                    {
-                     Console.WriteLine($"ID: {categoria.Id}, Nombre: {categoria.Nombre} Libros");
-                   }
-
-                  }
+                     Console.WriteLine($"Nombre: {categoria.Nombre}");
+                   } 
+                  } 
                 break;
             case 7:
                   {
-                   GenericRepository<Libros> LibroRepository = new GenericRepository<Libros>();
-                    foreach (var libro in LibroRepository.ObtenerTodos())
+                   GenericRepository<Libro> LibroRepository = new GenericRepository<Libro>();
+                   
+                    foreach (var libro in LibroRepository.ObtenerTodosCon("Autor"))
                     {
                       //Si se quiere ver todos los libros ya sean activos o inactivos , solo ahi que sacar el if y dejar el console.writeline 
                       if (libro.Disponible == true)
                       {
-                        Console.WriteLine($"ID: {libro.Id}, Título: {libro.Titulo}, Año de Lanzamiento: {libro.FechaLanzamiento}, Autor ID: {libro.AutorId}");
+                        Console.WriteLine($"ID: {libro.Id}, Título: {libro.Titulo}, Año de Lanzamiento: {libro.FechaLanzamiento}");
+                        Console.WriteLine($"Autor: {libro.Autor.Nombre} ");
                       }
                     }
                   }
                 break;
             case 8:
                   {
-                   GenericRepository<Libros> LibroRepository = new GenericRepository<Libros>();
+                   GenericRepository<Libro> LibroRepository = new GenericRepository<Libro>();
                    foreach (var libro in LibroRepository.ObtenerTodos())
                    {
                       if (libro.Disponible == true)
@@ -168,7 +170,7 @@ using ClasesTP.Models;
                      if (libro.Id == idlibro)
                      {
                         encontrado3 = true;
-                        Console.WriteLine("Ingrese el nuevo Titulo del libro:");
+                        Console.WriteLine("Ingrese el nuevo Titulo del libro:"); 
                         string nuevoTitulo = Console.ReadLine(); 
                         libro.Titulo = nuevoTitulo;
                         LibroRepository.Modificar(libro);
@@ -179,35 +181,37 @@ using ClasesTP.Models;
                      {
                        Console.WriteLine("El ID del libro no existe. ingrese un ID válido.");
                      }
-                  } 
+                  }  
                 break;
-            case 9:
+            case 9: 
                 { 
-                   GenericRepository<Libros> LibroRepository = new GenericRepository<Libros>();
-                   foreach (var libro in LibroRepository.ObtenerTodos())
-                   {
+                    GenericRepository<Libro> LibroRepository = new GenericRepository<Libro>();
+                    foreach (var libro in LibroRepository.ObtenerTodos())
+                    {
                       if (libro.Disponible == true)
                       {
                         Console.WriteLine($"ID: {libro.Id}, Título: {libro.Titulo}, Autor ID: {libro.AutorId}");
                       }
-
-                      Console.WriteLine("ingrese el ID del libro que desea poner en estado inactivo:");
-                      int idbok = int.Parse(Console.ReadLine());
+                    }
+                    Console.WriteLine("ingrese el ID del libro que desea poner en estado inactivo:");
+                    int idbok = int.Parse(Console.ReadLine());
+                    foreach (var libro in LibroRepository.ObtenerTodos())
+                    { 
                       if (idbok == libro.Id)
                       {
-                         libro.Disponible = false;
-                         LibroRepository.Modificar(libro);
-                         Console.WriteLine("Libro Eliminado exitosamente.");
+                        libro.Disponible = false;
+                        LibroRepository.Modificar(libro);
+                        Console.WriteLine("Libro Eliminado exitosamente.");
                       }
-                   }
+                    }
                 }    
-            break;
-        case 10:
+                break;
+            case 10:
                 {
                     Console.WriteLine("Saliendo del programa...");
                 }
                 break;
-        }
+            }
     } while (opcion != 10);
 
 

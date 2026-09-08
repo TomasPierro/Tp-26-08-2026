@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ClasesTP.Models
 {
-    public class Libros
+    public class Libro
     {
         public int Id { get; set; }
         public string Titulo { get; set; }
@@ -12,6 +12,7 @@ namespace ClasesTP.Models
         public int CategoriaId { get; set; }
         public bool Disponible { get; set; } 
         public int AutorId { get; set; }
-        
+        public Autor Autor { get; set; }
+
     }
 }

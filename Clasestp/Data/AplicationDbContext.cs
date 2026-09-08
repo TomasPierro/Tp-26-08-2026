@@ -9,9 +9,9 @@ namespace ClasesTP.Data
     public class AplicationDbContext : DbContext
     {
       
-        public DbSet<Autores> Autores { get; set; }
-        public DbSet<Libros> Libros { get; set; }
-        public DbSet<Categorias> Categorias { get; set; }
+        public DbSet<Autor> Autores { get; set; }
+        public DbSet<Libro> Libros { get; set; }
+        public DbSet<Categoria> Categorias { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

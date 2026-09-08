@@ -1,10 +1,11 @@
 ﻿namespace ClasesTP.Models
 {
-    public class Autores
+    public class Autor
     {
         public int Id { get; set; }
         public string Nombre { get; set; }
-        public List<Libros> Libros { get; set; } = new List<Libros>();
+        public List<Libro> Libros { get; set; } = new List<Libro>();
+        
        
     }
 }
